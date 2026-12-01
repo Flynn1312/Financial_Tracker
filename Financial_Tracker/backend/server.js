@@ -10,6 +10,7 @@ import authRoutes from './routes/authRoutes.js'
 import overviewRoutes from './routes/overviewRoutes.js'
 import savingsRoutes from './routes/savings.Routes.js'
 import { requireAuth, requireAccess } from './middleware/auth.js'
+import createInvestmentsRouter from './investments/investments.js'
 
 // Load environment variables (a .env file locally; real env vars on the host)
 const __filename = fileURLToPath(import.meta.url)
@@ -50,6 +51,20 @@ app.use('/api/overview', requireAuth, requireAccess('premium', 'admin'), overvie
 
 // Savings accounts routes
 app.use('/api/savings', requireAuth, requireAccess('premium', 'admin'), savingsRoutes(pool))
+
+// Investments routes (portfolio, transactions, live prices)
+app.use(
+  '/api/investments',
+  requireAuth,
+  requireAccess('premium', 'admin'),
+  createInvestmentsRouter({
+    pool,
+    getUsername: async (req) => {
+      const [rows] = await pool.query('SELECT * FROM users WHERE id = ?', [req.user.id])
+      return rows[0]?.Username ?? rows[0]?.username
+    },
+  })
+)
 
 // Start server
 const PORT = process.env.PORT || 3000

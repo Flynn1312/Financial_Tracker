@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import LoginView from '../views/loginView.vue'
 import PremiumView from '../views/premiumDashView.vue'
-import BasicView from '../views/basicDashView.vue'
+import DashboardView from '../views/DashboardView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -13,12 +13,9 @@ const router = createRouter({
       component: LoginView
     },
     {
-      path: '/basic',
-      component: BasicView
-    },
-    {
       path: '/premium',
-      component: PremiumView
+      component: DashboardView,
+      meta: { plan: 'premium' }
     }
   ]
 })
