@@ -17,7 +17,7 @@ function goTo(tabName) {
 const income = computed(() => Number(get('income')) || 0)
 const totalSubs = computed(() => Number(get('totalSubscriptions')) || 0)
 const totalOut = computed(() => Number(get('totalOutgoings')) || 0)
-const monthlyGoals = computed(() => Number(get('monthlyGoalTotal')) || 0)
+const cycleGoalTotal = computed(() => Number(get('cycleGoalTotal')) || 0)
 const commitments = computed(() => totalSubs.value + totalOut.value)
 const commitmentsPct = computed(() => (income.value > 0 ? Math.min(100, (commitments.value / income.value) * 100) : 0))
 
@@ -155,7 +155,7 @@ const netPosition = computed(() => savedTotal.value + (totals.value && totals.va
       </div>
       <div class="ov-kpi">
         <p class="ov-kpi-label">Saving for goals</p>
-        <strong>{{ money(monthlyGoals) }}<span class="ov-per">/month</span></strong>
+        <strong>{{ money(cycleGoalTotal) }}<span class="ov-per">/pay</span></strong>
         <small>{{ goalsCount }} upcoming {{ goalsCount === 1 ? 'goal' : 'goals' }}</small>
       </div>
       <div class="ov-kpi">
