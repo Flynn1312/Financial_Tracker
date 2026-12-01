@@ -366,7 +366,7 @@ const pct = (part) =>
 
 const subsPct = computed(() => pct(totalSubscriptions.value))
 const outPct = computed(() => pct(totalOutgoings.value))
-const goalsPct = computed(() => pct(monthlyGoalTotal.value))
+const goalsPct = computed(() => pct(cycleGoalTotal.value))
 const afterGoalsPct = computed(() => pct(Math.max(0, afterGoals.value)))
 const availablePct = computed(() => pct(Math.max(0, afterGoals.value)))
 
@@ -414,7 +414,7 @@ const cycleGoalTotal = computed(() =>
 // 28-day cycles: 13 pays a year, so convert to a monthly figure for the
 // hero bar and summary cards, which use monthly income and bills.
 const monthlyGoalTotal = computed(() => (cycleGoalTotal.value * 13) / 12)
-const afterGoals = computed(() => available.value - monthlyGoalTotal.value)
+const afterGoals = computed(() => available.value - cycleGoalTotal.value)
 
 async function addItem(goal) {
   const cost = Number(goal.draft.cost)
