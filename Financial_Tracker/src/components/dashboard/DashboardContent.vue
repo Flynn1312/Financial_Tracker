@@ -117,7 +117,7 @@ const { today, toISO, daysAgoISO, lastMonthStart, lastMonthDay, PAY_CYCLE_DAYS, 
 
   <div class="summary-card">
     <p class="summary-label">Goals</p>
-    <h2>{{ money(monthlyGoalTotal) }}</h2>
+    <h2>{{ money(cycleGoalTotal) }}</h2>
     <p class="summary-detail">
       {{ upcomingGoals.length }} saving goals
     </p>
@@ -233,7 +233,7 @@ const { today, toISO, daysAgoISO, lastMonthStart, lastMonthDay, PAY_CYCLE_DAYS, 
           </ul>
 
           <p v-if="upcomingGoals.length" class="goal-summary" :class="{ warn: afterGoals < 0 }">
-            Saving for all goals needs {{ money(cycleGoalTotal) }}/pay (about {{ money(monthlyGoalTotal) }}/month), leaving
+            Saving for all goals needs {{ money(cycleGoalTotal) }}/pay, leaving
             <strong>{{ money(afterGoals) }}</strong> spare.
           </p>
 
